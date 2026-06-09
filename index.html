@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>YouTube Thumbnail Extractor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>YouTube Thumbnail Downloader</h1>
+
+      <form method="POST">
+        <input type="text" name="youtube_url" placeholder="Paste YouTube URL" required />
+
+        <button type="submit">Extract Thumbnail</button>
+      </form>
+
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+
+      {% if thumbnail_url %}
+        <div class="thumbnail-box">
+          <h2>Thumbnail Preview</h2>
+
+          <img src="{{ thumbnail_url }}" alt="Thumbnail" />
+
+          <br /><br />
+
+          <a href="/download/{{ video_id }}"><button>Download Thumbnail</button></a>
+        </div>
+      {% endif %}
+    </div>
+    <script>
+      window.addEventListener('beforeunload', function () {
+        if (window.location.pathname === '/') {
+          window.history.replaceState({}, document.title, '/')
+        }
+      })
+    </script>
+  </body>
+</html>
